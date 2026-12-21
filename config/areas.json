@@ -1,5 +1,6 @@
 {
  "plugin": {
+  "art-paper-data:campaign-skills": "Ciências da vida",
   "claude-for-financial-advisors:claude-for-financial-advisors": "Mercado financeiro",
   "claude-for-legal:ai-governance-legal": "Jurídico",
   "claude-for-legal:commercial-legal": "Jurídico",

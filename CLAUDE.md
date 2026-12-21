@@ -12,7 +12,7 @@ Responda e escreva tudo em português do Brasil.
 2. `src/template.html`: código da página (HTML, CSS e JavaScript). Contém os marcadores `__DATA__` (dados das skills) e `__DATE__` (data do levantamento). Toda mudança visual ou de comportamento é feita aqui.
 3. `data/skills.json`: a base do catálogo. Uma entrada por skill, com o resumo em português (`pt`) e a área (`a`) escritos à mão e o resto preenchido pelo script.
 4. `data/report.json`: relatório da última atualização (novas, alteradas, removidas, pendentes).
-5. `config/sources.json`: marketplaces oficiais que o script lê, pastas de terceiros e ruídos conhecidos na detecção de pacotes.
+5. `config/sources.json`: marketplaces oficiais que o script lê, repositórios da Anthropic com skills fora de plugin (`skill_repos`), pastas de terceiros e ruídos conhecidos na detecção de pacotes.
 6. `config/areas.json`: área padrão por plugin (`"repositorio:plugin"`) e por skill do repositório `anthropics/skills`.
 7. `scripts/catalog.py`: script de atualização. Só precisa de Python 3.9 ou mais novo e git, sem bibliotecas externas.
 8. `.cache/`: clones dos repositórios de origem. Fica fora do git (está no `.gitignore`).
@@ -64,8 +64,9 @@ Estas regras foram decididas pelo dono do repositório. Não mude sem ele pedir.
 7. Quando um marketplace oficial aponta para um plugin da Anthropic em outro repositório (como o `mcp-apps`, em `modelcontextprotocol/ext-apps`), o script clona esse repositório e inclui as skills. A página marca a coautoria.
 8. A mesma skill (mesmo nome e mesma descrição) em vários plugins aparece uma vez só, com todos os lugares onde está.
 9. Para incluir um marketplace oficial novo, acrescente o repositório em `config/sources.json`, em `marketplaces`.
+10. Repositórios da organização `anthropics` que publicam skills soltas, fora de marketplace e de plugin (como o `art-paper-data`), entram quando o dono do repositório pede. Eles ficam em `config/sources.json`, em `skill_repos`, com a pasta das skills, um rótulo e o autor. Pastas que o próprio repositório atribui a terceiros (por exemplo no `NOTICE`) vão em `exclude`. Essas skills aparecem sem comando de instalação.
 
-Na data do último levantamento eram 574 arquivos `SKILL.md`, que viraram 522 skills distintas e 482 nomes distintos, em 13 repositórios.
+Na data do último levantamento eram 589 arquivos `SKILL.md`, que viraram 537 skills distintas e 497 nomes distintos, em 14 repositórios.
 
 ## Regras dos resumos em português (`pt`)
 
@@ -141,4 +142,4 @@ Depois de mexer no template, rode o `build` e teste no navegador os itens que a 
 1. Conectores são lidos por plugin: todas as skills de um plugin mostram a mesma lista, mesmo que cada uma use só parte dela.
 2. A detecção de pacotes e comandos é heurística. Quando aparecer um falso positivo recorrente, acrescente em `package_noise`, no `config/sources.json`.
 3. Instalar só a pasta de uma skill pode não bastar quando ela depende de arquivos do plugin. O pedido gerado pela página já orienta o Claude Code a instalar o plugin inteiro nesses casos.
-4. O script não lista sozinho todos os repositórios da organização `anthropics`. Ele parte dos marketplaces de `config/sources.json` e segue as referências deles. Se a Anthropic lançar um marketplace novo, ele precisa ser acrescentado lá.
+4. O script não lista sozinho todos os repositórios da organização `anthropics`. Ele parte dos marketplaces e dos `skill_repos` de `config/sources.json` e segue as referências dos marketplaces. Se a Anthropic lançar um marketplace novo, ele precisa ser acrescentado lá.

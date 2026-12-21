@@ -1,5 +1,361 @@
 [
  {
+  "n": "[database]-metagenomic-database-search-retrieval",
+  "pt": "Busca proteínas numa base metagenômica e recupera locos, contigs e amostras quando UniProt e NCBI não bastam.",
+  "en": "Search [size] metagenomic proteins (fast minhash + sensitive DIAMOND), retrieve loci/contigs/samples — when UniProt/NCBI coverage isn't enough",
+  "a": "Ciências da vida",
+  "loc": [
+   {
+    "o": "anthropics",
+    "r": "art-paper-data",
+    "path": "prompts_and_skills/campaign_skills/[database]",
+    "p": "campaign-skills",
+    "m": null,
+    "mr": null,
+    "au": "Anthropic",
+    "co": false
+   }
+  ],
+  "pkg": [],
+  "cmd": [],
+  "sh": false,
+  "dep": [],
+  "con": []
+ },
+ {
+  "n": "clonality-vs-independence",
+  "pt": "Remove cópias clonais antes de contar ocorrências, para não chamar de recorrente ou conservada uma família de proteínas inflada por expansão clonal.",
+  "en": "Use BEFORE claiming any protein family is \"recurrent\", \"conserved\", or \"co-occurring\" with an anchor gene. Raw occurrence counts lie: one phage bloom or clonal expansion can put hundreds of identical copies in the data. This skill is the dedup-then-count discipline that separates real evolutionary associations from clonal noise.",
+  "a": "Ciências da vida",
+  "loc": [
+   {
+    "o": "anthropics",
+    "r": "art-paper-data",
+    "path": "prompts_and_skills/campaign_skills/clonality-vs-independence",
+    "p": "campaign-skills",
+    "m": null,
+    "mr": null,
+    "au": "Anthropic",
+    "co": false
+   }
+  ],
+  "pkg": [],
+  "cmd": [],
+  "sh": false,
+  "dep": [],
+  "con": []
+ },
+ {
+  "n": "compute-dispatch",
+  "pt": "Envia tarefas pesadas, como GPU ou horas de CPU, para execução fora do sandbox e traz o resultado de volta.",
+  "en": "",
+  "a": "Ciências da vida",
+  "loc": [
+   {
+    "o": "anthropics",
+    "r": "art-paper-data",
+    "path": "prompts_and_skills/campaign_skills/compute-dispatch",
+    "p": "campaign-skills",
+    "m": null,
+    "mr": null,
+    "au": "Anthropic",
+    "co": false
+   }
+  ],
+  "pkg": [
+   "pip: compute_submit"
+  ],
+  "cmd": [],
+  "sh": true,
+  "dep": [],
+  "con": []
+ },
+ {
+  "n": "dark-family-annotation",
+  "pt": "Ajuda a descobrir o que é uma família de proteínas sem anotação no Pfam, subindo de perfis de sequência para predição e busca de estrutura.",
+  "en": "Use when a protein family has no Pfam hit (Pfam-dark) or only a weak/partial one, and you need to say what it IS. Escalation chain from cheap to expensive: sequence profiles → structure prediction → structure search. Most novel-candidate families in accessory surveys live here; \"unknown\" is a lazy verdict until this chain is exhausted.",
+  "a": "Ciências da vida",
+  "loc": [
+   {
+    "o": "anthropics",
+    "r": "art-paper-data",
+    "path": "prompts_and_skills/campaign_skills/dark-family-annotation",
+    "p": "campaign-skills",
+    "m": null,
+    "mr": null,
+    "au": "Anthropic",
+    "co": false
+   }
+  ],
+  "pkg": [],
+  "cmd": [],
+  "sh": false,
+  "dep": [],
+  "con": []
+ },
+ {
+  "n": "family-adjudication-rubric",
+  "pt": "Dá os critérios para classificar famílias candidatas (promover, adiar, descartar, controle), com o critério decisivo citado em cada veredito.",
+  "en": "Use whenever assigning survey verdicts (PROMOTE / PARK / KILL / CONTROL) to candidate accessory families — the calibrated evidence bars from the 453-family Cas13 adjudication. Prevents verdict drift between workers and runs; every verdict must cite which criterion decided it.",
+  "a": "Ciências da vida",
+  "loc": [
+   {
+    "o": "anthropics",
+    "r": "art-paper-data",
+    "path": "prompts_and_skills/campaign_skills/family-adjudication-rubric",
+    "p": "campaign-skills",
+    "m": null,
+    "mr": null,
+    "au": "Anthropic",
+    "co": false
+   }
+  ],
+  "pkg": [],
+  "cmd": [],
+  "sh": false,
+  "dep": [],
+  "con": []
+ },
+ {
+  "n": "foldseek",
+  "pt": "Busca estruturas de proteína parecidas com o Foldseek no AlphaFold DB, no PDB e em outras bases, pela API web ou pela linha de comando.",
+  "en": "Fast protein structure search using Foldseek. Search PDB files against AlphaFold DB, PDB100, and other structural databases to find remote homologs. Supports both web API (quick searches) and local CLI (batch operations).",
+  "a": "Ciências da vida",
+  "loc": [
+   {
+    "o": "anthropics",
+    "r": "art-paper-data",
+    "path": "prompts_and_skills/campaign_skills/foldseek",
+    "p": "campaign-skills",
+    "m": null,
+    "mr": null,
+    "au": "Anthropic",
+    "co": false
+   }
+  ],
+  "pkg": [
+   "conda: bioconda",
+   "conda: foldseek"
+  ],
+  "cmd": [
+   "scripts/foldseek_client.py"
+  ],
+  "sh": true,
+  "dep": [],
+  "con": []
+ },
+ {
+  "n": "hmmer",
+  "pt": "Faz busca de homologia e anotação de domínios de proteínas com o HMMER pela API web do EBI, sem instalar nada.",
+  "en": "Protein homology search and domain annotation using HMMER via the EBI web API. Supports phmmer (sequence vs sequence DB), hmmscan (sequence vs profile DB like Pfam), hmmsearch (profile vs sequence DB), and jackhmmer (iterative search). No local installation required.",
+  "a": "Ciências da vida",
+  "loc": [
+   {
+    "o": "anthropics",
+    "r": "art-paper-data",
+    "path": "prompts_and_skills/campaign_skills/hmmer",
+    "p": "campaign-skills",
+    "m": null,
+    "mr": null,
+    "au": "Anthropic",
+    "co": false
+   }
+  ],
+  "pkg": [],
+  "cmd": [
+   "scripts/hmmer_client.py"
+  ],
+  "sh": true,
+  "dep": [],
+  "con": []
+ },
+ {
+  "n": "literature-access",
+  "pt": "Busca e lê literatura científica, com texto completo por DOI e busca no PubMed, seguindo regras de integridade das citações.",
+  "en": "Fetch and search scientific literature via the [harness]-literature MCP tools — open-access full text by DOI (with figures), PubMed search, and the citation-integrity rules that go with them.",
+  "a": "Ciências da vida",
+  "loc": [
+   {
+    "o": "anthropics",
+    "r": "art-paper-data",
+    "path": "prompts_and_skills/campaign_skills/literature-access",
+    "p": "campaign-skills",
+    "m": null,
+    "mr": null,
+    "au": "Anthropic",
+    "co": false
+   }
+  ],
+  "pkg": [],
+  "cmd": [],
+  "sh": false,
+  "dep": [],
+  "con": []
+ },
+ {
+  "n": "mechanism-templates",
+  "pt": "Transforma evidências de domínios de uma proteína candidata em hipóteses de mecanismo testáveis, com um experimento proposto.",
+  "en": "Use when writing the \"mechanistic hypothesis\" section of a deep-dive report on a candidate accessory protein — maps domain/feature evidence to testable mechanism classes from characterized defence-system biology. Turns \"function unknown\" into a falsifiable hypothesis with a proposed experiment.",
+  "a": "Ciências da vida",
+  "loc": [
+   {
+    "o": "anthropics",
+    "r": "art-paper-data",
+    "path": "prompts_and_skills/campaign_skills/mechanism-templates",
+    "p": "campaign-skills",
+    "m": null,
+    "mr": null,
+    "au": "Anthropic",
+    "co": false
+   }
+  ],
+  "pkg": [],
+  "cmd": [],
+  "sh": false,
+  "dep": [],
+  "con": []
+ },
+ {
+  "n": "novelty-kill-test",
+  "pt": "Tenta provar que uma família de proteínas já é conhecida antes de ela ser chamada de nova num relatório.",
+  "en": "Use before calling any family \"novel\" or \"previously uncharacterized\" in a report. A systematic attempt to prove the family is already known — via homolog annotations, structure matches, and targeted literature search. \"Novel\" survives only if this test fails to kill it.",
+  "a": "Ciências da vida",
+  "loc": [
+   {
+    "o": "anthropics",
+    "r": "art-paper-data",
+    "path": "prompts_and_skills/campaign_skills/novelty-kill-test",
+    "p": "campaign-skills",
+    "m": null,
+    "mr": null,
+    "au": "Anthropic",
+    "co": false
+   }
+  ],
+  "pkg": [],
+  "cmd": [],
+  "sh": false,
+  "dep": [],
+  "con": []
+ },
+ {
+  "n": "operonic-gate-scoring",
+  "pt": "Avalia se uma família de proteínas está acoplada em operon a um gene âncora, com enriquecimento calculado contra uma referência.",
+  "en": "Use when arguing a family IS or IS NOT operonically coupled to an anchor gene — including when you disagree with precomputed gate scores. Computes rank/strand/gap enrichment vs a background, and documents the gates' known blind spot (strand-saturated windows) so rescues are argued quantitatively.",
+  "a": "Ciências da vida",
+  "loc": [
+   {
+    "o": "anthropics",
+    "r": "art-paper-data",
+    "path": "prompts_and_skills/campaign_skills/operonic-gate-scoring",
+    "p": "campaign-skills",
+    "m": null,
+    "mr": null,
+    "au": "Anthropic",
+    "co": false
+   }
+  ],
+  "pkg": [],
+  "cmd": [],
+  "sh": false,
+  "dep": [],
+  "con": []
+ },
+ {
+  "n": "report-editing",
+  "pt": "Traz o checklist editorial que todo relatório da campanha precisa cumprir antes de ser aceito.",
+  "en": "The editorial checklist every report is graded against before merge. Workers pre-flight against it; the editor walks it item-by-item via the [harness]-editorial tools.",
+  "a": "Ciências da vida",
+  "loc": [
+   {
+    "o": "anthropics",
+    "r": "art-paper-data",
+    "path": "prompts_and_skills/campaign_skills/report-editing",
+    "p": "campaign-skills",
+    "m": null,
+    "mr": null,
+    "au": "Anthropic",
+    "co": false
+   }
+  ],
+  "pkg": [],
+  "cmd": [],
+  "sh": false,
+  "dep": [],
+  "con": []
+ },
+ {
+  "n": "report-editing-[database]",
+  "pt": "Acrescenta ao checklist editorial regras de formatação, figuras e identificadores para relatórios de biologia.",
+  "en": "biology-[database] additions to the report-editing checklist (Nature-style formatting, figure standards, identifier hygiene).",
+  "a": "Ciências da vida",
+  "loc": [
+   {
+    "o": "anthropics",
+    "r": "art-paper-data",
+    "path": "prompts_and_skills/campaign_skills/report-editing-[database]",
+    "p": "campaign-skills",
+    "m": null,
+    "mr": null,
+    "au": "Anthropic",
+    "co": false
+   }
+  ],
+  "pkg": [],
+  "cmd": [],
+  "sh": false,
+  "dep": [],
+  "con": []
+ },
+ {
+  "n": "synteny-figure",
+  "pt": "Dá as convenções para desenhar mapas de vizinhança genômica (sintenia) que passam na revisão editorial.",
+  "en": "Use when drawing locus/neighbourhood maps for a report — the figure conventions that pass editorial review the first time. Figures are the #1 editorial bounce reason; this is the recipe that avoids the bounces.",
+  "a": "Ciências da vida",
+  "loc": [
+   {
+    "o": "anthropics",
+    "r": "art-paper-data",
+    "path": "prompts_and_skills/campaign_skills/synteny-figure",
+    "p": "campaign-skills",
+    "m": null,
+    "mr": null,
+    "au": "Anthropic",
+    "co": false
+   }
+  ],
+  "pkg": [],
+  "cmd": [],
+  "sh": false,
+  "dep": [],
+  "con": []
+ },
+ {
+  "n": "usalign",
+  "pt": "Compara estruturas de proteína e RNA com o USalign, calcula TM-score, faz a sobreposição e gera scripts de visualização.",
+  "en": "Universal Structure Alignment tool for protein and RNA structure comparison. Compute TM-scores, perform structure superposition, and generate visualization scripts. Supports monomeric, oligomeric, and flexible alignments.",
+  "a": "Ciências da vida",
+  "loc": [
+   {
+    "o": "anthropics",
+    "r": "art-paper-data",
+    "path": "prompts_and_skills/campaign_skills/usalign",
+    "p": "campaign-skills",
+    "m": null,
+    "mr": null,
+    "au": "Anthropic",
+    "co": false
+   }
+  ],
+  "pkg": [],
+  "cmd": [
+   "scripts/usalign_client.py"
+  ],
+  "sh": true,
+  "dep": [],
+  "con": []
+ },
+ {
   "n": "alts-brief",
   "pt": "Prepara um resumo de investimentos alternativos do cliente para a reunião (iCapital, Addepar, CAIS): posições, NAV, chamadas de capital e lockups.",
   "en": "Prepare a meeting-ready alternative-investments brief for a client, household, IRA, trust, or named account before a review: pulls the alts book from the alts platforms, iCapital, Addepar and CAIS (positions, NAV vs. commitment, called and unfunded amounts, contributions/distributions/subscriptions/redemptions, lockups, and the platform's own IRR/TVPI/DPI/RVPI) and sits it beside the liquid book and IPS target from the portfolio platform (Orion Connect, Addepar or Envestnet), then flags cash needed for capital calls, alts % vs. target, concentration, unfunded concentration, and stale as-of data. Cites the source platform on every figure. Does not recommend funds, forecast NAVs/IRRs, or simulate allocation changes. Triggers on \"alts brief\", \"/alts-brief\", \"prep the [client]'s alts review\", \"what's going on with [client]'s PE/private investments\", \"how's [client] doing on their alts\", or any request to review a household's alternative investment positions before a meeting.",

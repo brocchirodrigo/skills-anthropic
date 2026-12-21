@@ -10,7 +10,7 @@ Cada skill aparece com um resumo em português, a área de uso, o link para a pa
 
 ## O que tem no catálogo
 
-No levantamento de 21/12/2026 eram **522 skills** (482 nomes distintos), vindas de 574 arquivos `SKILL.md` em 13 repositórios e organizadas em 26 áreas.
+No levantamento de 21/12/2026 eram **537 skills** (497 nomes distintos), vindas de 589 arquivos `SKILL.md` em 14 repositórios e organizadas em 26 áreas.
 
 | Repositório | Skills |
 | --- | ---: |
@@ -20,6 +20,7 @@ No levantamento de 21/12/2026 eram **522 skills** (482 nomes distintos), vindas 
 | [anthropics/financial-services-plugins](https://github.com/anthropics/financial-services-plugins) | 53 |
 | [anthropics/claude-tag-plugins](https://github.com/anthropics/claude-tag-plugins) | 25 |
 | [anthropics/skills](https://github.com/anthropics/skills) | 17 |
+| [anthropics/art-paper-data](https://github.com/anthropics/art-paper-data) | 15 |
 | [anthropics/healthcare](https://github.com/anthropics/healthcare) | 11 |
 | [anthropics/claude-for-financial-advisors](https://github.com/anthropics/claude-for-financial-advisors) | 8 |
 | [anthropics/commerce-agents](https://github.com/anthropics/commerce-agents) | 6 |
@@ -50,6 +51,7 @@ Entram apenas skills com autoria declarada da Anthropic, sozinha ou em parceria 
 4. Plugins da Anthropic que não estão em nenhum marketplace também entram. A página avisa que eles não têm comando de instalação.
 5. Quando um marketplace oficial aponta para um plugin da Anthropic em outro repositório, as skills dele entram com a coautoria marcada.
 6. A mesma skill (mesmo nome e mesma descrição) publicada em vários plugins aparece uma vez só, com todos os lugares onde está.
+7. Repositórios da Anthropic que publicam skills fora de marketplace e de plugin, como o `art-paper-data`, entram quando listados em `config/sources.json`. Pastas que o repositório atribui a terceiros ficam de fora, e essas skills não têm comando de instalação.
 
 ## Como atualizar
 
@@ -110,7 +112,7 @@ A pasta `.cache/`, criada pelo `update`, guarda os clones dos repositórios de o
 1. Conectores são lidos por plugin: todas as skills de um plugin mostram a mesma lista, mesmo que cada uma use só parte dela.
 2. A detecção de pacotes e comandos é heurística e pode ter falsos positivos.
 3. Instalar só a pasta de uma skill pode não bastar quando ela depende de arquivos do plugin. O pedido gerado pela página orienta o Claude Code a instalar o plugin inteiro nesses casos.
-4. O script parte dos marketplaces listados em `config/sources.json`. Um marketplace oficial novo precisa ser acrescentado lá para entrar no catálogo.
+4. O script parte dos marketplaces e dos repositórios de skills listados em `config/sources.json`. Um marketplace oficial novo precisa ser acrescentado lá para entrar no catálogo.
 
 ## Como contribuir
 

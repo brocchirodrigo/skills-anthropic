@@ -221,6 +221,18 @@ def discover(cfg, do_fetch):
                 for sd in skill_dirs(d, prel):
                     if (owner, repo, sd) not in locs:
                         add(owner, repo, d, prel, sd, pj.get("name", os.path.basename(prel)), None, None, name)
+    # repositórios da Anthropic sem marketplace nem plugin, com pastas de skills listadas em skill_repos
+    for src in cfg.get("skill_repos", []):
+        d = fetch(src["repo"], do_fetch, seen)
+        owner, repo = src["repo"].split("/")
+        if not is_anthropic(src.get("author", "")):
+            continue
+        prel = os.path.normpath(src["path"])
+        excl = set(src.get("exclude", []))
+        for sd in skill_dirs(d, prel):
+            if os.path.basename(sd) in excl or (owner, repo, sd) in locs:
+                continue
+            add(owner, repo, d, prel, sd, src.get("label") or repo, None, None, src["author"])
     return list(locs.values())
 
 
