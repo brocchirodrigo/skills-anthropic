@@ -65,7 +65,7 @@ Estas regras foram decididas pelo dono do repositório. Não mude sem ele pedir.
 8. A mesma skill (mesmo nome e mesma descrição) em vários plugins aparece uma vez só, com todos os lugares onde está.
 9. Para incluir um marketplace oficial novo, acrescente o repositório em `config/sources.json`, em `marketplaces`.
 
-Na data do último levantamento eram 351 arquivos `SKILL.md`, que viraram 300 skills distintas e 295 nomes distintos, em 7 repositórios.
+Na data do último levantamento eram 574 arquivos `SKILL.md`, que viraram 522 skills distintas e 482 nomes distintos, em 13 repositórios.
 
 ## Regras dos resumos em português (`pt`)
 
@@ -78,7 +78,7 @@ Na data do último levantamento eram 351 arquivos `SKILL.md`, que viraram 300 sk
 
 ## Áreas (`a`)
 
-Use uma das áreas existentes: Adoção de IA, Busca corporativa, Ciências da vida, Claude Code, Comportamento, Dados, Design, Desenvolvimento, Documentos, Escrita, Finanças e contabilidade, Hardware, Jurídico, Marketing, Matemática, Mercado financeiro, Operações, Pequenas empresas, Produtividade, Produto, RH, Skills e plugins, Suporte ao cliente, Vendas.
+Use uma das áreas existentes: Adoção de IA, Busca corporativa, Ciências da vida, Claude Code, Comportamento, Dados, Design, Desenvolvimento, Documentos, Educação, Escrita, Finanças e contabilidade, Hardware, Jurídico, Marketing, Matemática, Mercado financeiro, Operações, Pequenas empresas, Produtividade, Produto, RH, Saúde, Skills e plugins, Suporte ao cliente, Vendas.
 
 Só crie uma área nova se nenhuma servir, e avise o dono do repositório.
 

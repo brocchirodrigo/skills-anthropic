@@ -10,15 +10,21 @@ Cada skill aparece com um resumo em português, a área de uso, o link para a pa
 
 ## O que tem no catálogo
 
-No levantamento de 09/11/2026 eram **300 skills** (295 nomes distintos), vindas de 351 arquivos `SKILL.md` em 7 repositórios e organizadas em 24 áreas.
+No levantamento de 21/12/2026 eram **522 skills** (482 nomes distintos), vindas de 574 arquivos `SKILL.md` em 13 repositórios e organizadas em 26 áreas.
 
 | Repositório | Skills |
 | --- | ---: |
 | [anthropics/knowledge-work-plugins](https://github.com/anthropics/knowledge-work-plugins) | 181 |
+| [anthropics/claude-for-legal](https://github.com/anthropics/claude-for-legal) | 150 |
+| [anthropics/claude-plugins-official](https://github.com/anthropics/claude-plugins-official) | 56 |
 | [anthropics/financial-services-plugins](https://github.com/anthropics/financial-services-plugins) | 53 |
-| [anthropics/claude-plugins-official](https://github.com/anthropics/claude-plugins-official) | 34 |
+| [anthropics/claude-tag-plugins](https://github.com/anthropics/claude-tag-plugins) | 25 |
 | [anthropics/skills](https://github.com/anthropics/skills) | 17 |
+| [anthropics/healthcare](https://github.com/anthropics/healthcare) | 11 |
 | [anthropics/claude-for-financial-advisors](https://github.com/anthropics/claude-for-financial-advisors) | 8 |
+| [anthropics/commerce-agents](https://github.com/anthropics/commerce-agents) | 6 |
+| [anthropics/k12-teacher-skills](https://github.com/anthropics/k12-teacher-skills) | 4 |
+| [anthropics/oncall-kit](https://github.com/anthropics/oncall-kit) | 4 |
 | [modelcontextprotocol/ext-apps](https://github.com/modelcontextprotocol/ext-apps) | 4 |
 | [anthropics/life-sciences](https://github.com/anthropics/life-sciences) | 3 |
 
